@@ -1,1 +1,22 @@
 # Artemis-Financial-Practices-for-Secure-Software-Report
+
+1. Briefly summarize your client, Artemis Financial, and its software requirements.
+The client, Artemis Financial, provides financial planning services for its customers, managing sensitive data related to savings, retirement, investments, and insurance. Because they handle such critical personal and financial information, the company required a robust security overhaul to ensure data remains confidential and intact. My goal was to address these security gaps by implementing better data integrity checks and securing communications between the client and the server.
+
+2. What did you do well when you found your client’s software security vulnerabilities? Why is it important to code securely? What value does software security add to a company’s overall well-being?
+I excelled at systematically applying defense in depth, which means using multiple layers of security so that a failure in one area does not compromise the entire application. Coding securely is vital because it protects users from data breaches and prevents the devastating legal, financial, and reputational damage that follows a security failure. By prioritizing security, a company demonstrates due diligence to its regulators and clients, which reinforces trust and protects the long term stability of the business.
+
+3. Which part of the vulnerability assessment was challenging or helpful to you?
+Learning to analyze third-party dependencies using the OWASP Dependency-Check tool was especially helpful. It provided a clear picture of how hidden risks can exist within the software supply chain, even when the code I wrote personally is secure. This experience was challenging because it required a shift in mindset from focusing only on my own code to considering the risks introduced by external libraries and frameworks.
+
+4. How did you increase layers of security? In the future, what would you use to assess vulnerabilities and decide which mitigation techniques to use?
+I increased the layers of security by implementing a SHA-256 checksum to ensure data integrity and by migrating the application from HTTP to HTTPS to encrypt data in transit. I also managed cryptographic keys through a PKCS12 keystore rather than hardcoding sensitive material. In the future, I will continue to use automated scanning tools like OWASP Dependency-Check to identify vulnerabilities and will rely on industry-standard frameworks, such as Spring Boot’s built-in SSL configuration, to apply proven, well-vetted mitigation techniques.
+
+5. How did you make certain the code and software application were functional and secure? After refactoring the code, how did you check to see whether you introduced new vulnerabilities?
+I ensured functionality by performing manual code reviews and testing the application to confirm that all features continued to work as expected after the refactoring. To verify that I had not introduced new vulnerabilities, I ran the OWASP Dependency-Check plugin against the updated project. This process confirmed that because I relied on built-in Java classes rather than new third-party libraries, no new vulnerabilities were introduced to the dependency layer.
+
+6. What resources, tools, or coding practices did you use that might be helpful in future assignments or tasks?
+Using standard, well-vetted algorithms like SHA-256 instead of creating custom cryptographic logic is a best practice I will continue to use in all future projects. I also found that leveraging established frameworks like Spring Boot is much safer than attempting to build custom security implementations from scratch. These tools and the practice of keeping code changes minimal and isolated are resources I will definitely carry forward into my professional career.
+
+7. Employers sometimes ask for examples of work that you have successfully completed to show your skills, knowledge, and experience. What might you show future employers from this assignment?
+I would show future employers this report as proof of my ability to perform a professional security refactoring and vulnerability assessment. Specifically, it demonstrates my hands-on experience with implementing HTTPS, managing certificates, verifying data integrity, and using industry-standard scanning tools to ensure software composition security. These artifacts clearly show that I understand how to apply defense in depth to protect sensitive client data in a real-world scenario.
